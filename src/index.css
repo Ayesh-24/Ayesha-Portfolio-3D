@@ -1,0 +1,109 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --gold: #f2b632;
+  --cream: #f5efe6;
+}
+
+html {
+  background: #2b3040;
+  scrollbar-width: thin;
+  scrollbar-color: rgba(242, 182, 50, 0.5) transparent;
+}
+
+body {
+  margin: 0;
+  background: #2b3040;
+  color: var(--cream);
+  font-family: 'Inter', system-ui, sans-serif;
+  overflow-x: hidden;
+}
+
+::selection {
+  background: var(--gold);
+  color: #061a6b;
+}
+
+/* film grain overlay */
+.grain::after {
+  content: '';
+  position: fixed;
+  inset: -50%;
+  width: 200%;
+  height: 200%;
+  pointer-events: none;
+  z-index: 60;
+  opacity: 0.05;
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+  animation: grain-shift 0.9s steps(4) infinite;
+}
+
+@keyframes grain-shift {
+  0% { transform: translate(0, 0); }
+  25% { transform: translate(-2%, 1%); }
+  50% { transform: translate(1%, -2%); }
+  75% { transform: translate(-1%, 2%); }
+  100% { transform: translate(2%, -1%); }
+}
+
+/* outlined watermark word */
+.outline-word {
+  -webkit-text-stroke: 1px rgba(245, 239, 230, 0.22);
+  color: transparent;
+}
+
+/* custom cursor */
+.cursor-dot {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 10px;
+  height: 10px;
+  border-radius: 9999px;
+  background: var(--gold);
+  pointer-events: none;
+  z-index: 100;
+  transform: translate(-50%, -50%);
+  transition: width 0.25s ease, height 0.25s ease, background 0.25s ease, opacity 0.3s ease;
+  mix-blend-mode: difference;
+}
+
+.cursor-dot.grow {
+  width: 44px;
+  height: 44px;
+  background: rgba(242, 182, 50, 0.85);
+}
+
+@media (hover: none) {
+  .cursor-dot { display: none; }
+}
+
+/* line mask reveal */
+.mask-line {
+  overflow: hidden;
+  display: block;
+}
+.mask-line > span {
+  display: block;
+  transform: translateY(110%);
+}
+
+/* glass panel */
+.glass {
+  background: rgba(6, 26, 107, 0.42);
+  backdrop-filter: blur(14px);
+  border: 1px solid rgba(245, 239, 230, 0.14);
+}
+
+/* hide scrollbars on chip rows */
+.no-scrollbar::-webkit-scrollbar { display: none; }
+.no-scrollbar { scrollbar-width: none; }
+
+input, select, textarea {
+  outline: none;
+}
+input:focus, select:focus, textarea:focus {
+  border-color: var(--gold) !important;
+}
