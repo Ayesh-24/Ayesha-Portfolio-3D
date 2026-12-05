@@ -5,7 +5,6 @@ import {
   projects,
   categories,
   certificates,
-  testimonials,
   stats,
   socials,
   Category,
@@ -156,16 +155,6 @@ export default function MobileFallback() {
               </li>
             ))}
           </ul>
-          <div className="mt-6 space-y-3">
-            {testimonials.map((tm, i) => (
-              <blockquote key={i} className="glass rounded-2xl p-4">
-                <p className="text-sm leading-relaxed text-cream/90">“{tm.quote}”</p>
-                <footer className="mt-2 font-mono text-[9px] uppercase tracking-widest text-gold">
-                  {tm.name} — {tm.role}
-                </footer>
-              </blockquote>
-            ))}
-          </div>
         </section>
 
         {/* Contact */}

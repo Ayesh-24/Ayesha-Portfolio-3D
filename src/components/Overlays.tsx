@@ -6,7 +6,6 @@ import {
   projects,
   categories,
   certificates,
-  testimonials,
   stats,
   socials,
   gigs,
@@ -201,14 +200,6 @@ export function FinaleOverlay({ lang, onContact }: FinaleProps) {
           </div>
 
           <div className="flex flex-col gap-3">
-            {testimonials.map((tm, i) => (
-              <blockquote key={i} className="glass rounded-2xl p-5">
-                <p className="text-sm leading-relaxed text-cream/90">“{tm.quote}”</p>
-                <footer className="mt-3 font-mono text-[10px] uppercase tracking-widest text-gold">
-                  {tm.name} — {tm.role}
-                </footer>
-              </blockquote>
-            ))}
             <div className="glass rounded-2xl p-5">
               <h3 className="font-mono text-[11px] uppercase tracking-[0.3em] text-cream/80">Fiverr services</h3>
               <ul className="mt-3 space-y-1.5 text-sm text-cream/85">

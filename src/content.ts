@@ -43,7 +43,6 @@ export const stats = [
   { value: '26', label: 'Designs created' },
   { value: '8', label: 'Certificates' },
   { value: '1.4K', label: 'Facebook followers' },
-  { value: '1K', label: 'LinkedIn followers' },
 ];
 
 export interface Service {
